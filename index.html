@@ -1,0 +1,73 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="java.js"></script>
+<body class="min-h-screen bg-slate-300 text-slate-900">
+    <main class="max-w-6xl mx-auto px-4 py-8 md:px-6 lg:px-8">
+        <div id="global-actions" class="fixed top-4 right-4 space-x-4 z-50">
+  <button id="global-edit-btn" disabled="" class="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50">Edit</button>
+  <button id="global-delete-btn" disabled="" class="px-4 py-2 bg-red-600 text-white rounded disabled:opacity-50">Delete</button>
+</div>
+
+        <div id="error"></div>
+        <header class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Task Manager</h1>
+            <p class="mt-2 text-slate-600">Add a task here so you won't forget.</p>
+            
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <section class="lg:col-span-1 bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+                <h2 class="text-xl font-semibold mb-5">Add A New Task</h2>
+                
+                <form id="task-form" class="space-y-4">
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+                        <input type="text" id="title" name="taskName" placeholder="Enter title" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition" required="">
+                    </div>
+
+                    <div>
+                        <label for="task-description" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+                        <textarea id="task-description" name="description" rows="4" placeholder="Enter task description" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition resize-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="task-due-date" class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                        <input type="date" name="dueDate" id="task-due-date" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition resize-none" required="" min="2026-08-18">
+                    </div>
+
+                    <button type="submit" class="w-full rounded-xl bg-slate-900 text-white px-4 py-3 font-medium hover:bg-slate-800 active:scale-[0.99] transition" id="submitBtn">Add Task</button>
+                    <p id="formStatus" class="hidden text-sm font-medium pt-2"></p>
+
+                </form>
+            </section>
+
+            <section class="lg:col-span-2 grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl shadow-sm border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold">Ongoing Tasks</h2>
+                    <span class="text-sm text-slate-500">Active</span>
+                    </div>
+                    <div id="ongoing-task" class="space-y-4 min-h-[220px]"><div data-task-id="8" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Update Documentation</h3><p class="text-sm text-slate-700 my-1">Document the new API endpoints added during the last sprint.</p><p class="text-xs text-slate-500">Due: 2026-08-18</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="9" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Car Maintenance</h3><p class="text-sm text-slate-700 my-1">Scheduled oil change and tire rotation at the local dealership.</p><p class="text-xs text-slate-500">Due: 2026-08-19</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="10" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Plan Weekend Getaway</h3><p class="text-xs text-slate-500">Due: 2026-08-20</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="12" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Call Parents</h3><p class="text-sm text-slate-700 my-1">Catch up and finalize plans for Sunday dinner</p><p class="text-xs text-slate-500">Due: 2026-08-23</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div></div>
+                    <div class="flex items-center justify-between mt-4">
+                        <h2 class="text-xl font-semibold">Overdue Tasks</h2>
+                        <span class="text-sm text-slate-500">Active</span>
+                        </div>
+                    <div id="overdue-task" class="space-y-4 min-h-[220px] mt-2"><div data-task-id="2" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Team Sync Meeting</h3><p class="text-xs text-slate-500">Due: 2026-08-11</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="3" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Database Optimization</h3><p class="text-sm text-slate-700 my-1">Run index tuning scripts on the production cluster to improve query response times.</p><p class="text-xs text-slate-500">Due: 2026-08-12</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="5" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Doctor Appointment</h3><p class="text-xs text-slate-500">Due: 2026-08-14</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div><div data-task-id="6" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Grocery Shopping</h3><p class="text-sm text-slate-700 my-1">Pick up milk, eggs, chicken breast, and fresh vegetables.Pick up milk, eggs, chicken breast, and fresh vegetables.</p><p class="text-xs text-slate-500">Due: 2026-08-15</p></div><button class="px-3 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition">▢</button></div></div>
+                    
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold">Completed</h2>
+                        <span class="text-sm text-slate-500">Finished</span>
+                    </div>
+                    <div id="completed-task" class="space-y-4 min-h-[220px]"><div data-task-id="1" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Review Project Proposal</h3><p class="text-sm text-slate-700 my-1">Read through the initial draft and provide feedback on the budget section.</p><p class="text-xs text-slate-500">Due: 2026-08-10</p></div><button class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition">✓</button></div><div data-task-id="4" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Gym Session</h3><p class="text-sm text-slate-700 my-1">Cardio and upper body workout.</p><p class="text-xs text-slate-500">Due: 2026-08-12</p></div><button class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition">✓</button></div><div data-task-id="7" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Submit Expense Reports</h3><p class="text-sm text-slate-700 my-1">Compile and upload all travel receipts from the Q2 conference.</p><p class="text-xs text-slate-500">Due: 2026-08-17</p></div><button class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition">✓</button></div><div data-task-id="11" class="p-4 border border-slate-300 rounded-xl bg-slate-50 shadow-sm flex items-center justify-between cursor-pointer"><div class="flex flex-col"><h3 class="font-semibold text-lg">Plan Weekend Getaway</h3><p class="text-sm text-slate-700 my-1">Check the authentication middleware logic for potential edge cases.</p><p class="text-xs text-slate-500">Due: 2026-08-21</p></div><button class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition">✓</button></div></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</body></html>
