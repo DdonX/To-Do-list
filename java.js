@@ -91,14 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const completedTaskContainer = document.getElementById('completed-task');
   const form = document.getElementById('task-form');
   const submitBtn = form.querySelector('button[type="submit"]');
-
   const globalEditBtn = document.getElementById('global-edit-btn');
   const globalDeleteBtn = document.getElementById('global-delete-btn');
-
   const selectedTaskIds = new Set();
-
   const dueDateInput = form.querySelector('#task-due-date');
   const todayStr = new Date().toISOString().split('T')[0];
+  
   if (dueDateInput) {
     dueDateInput.setAttribute('min', todayStr);
   }
